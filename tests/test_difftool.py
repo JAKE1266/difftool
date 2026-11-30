@@ -3,6 +3,9 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -173,6 +176,30 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli(str(self.dir / "ghost.txt"), str(self.b))
         self.assertEqual(code, 2)
         self.assertIn("文件不存在", err)
+
+    def test_help_under_cp1252(self):
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "difftool", "--help"], env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        self.assertIn("零依赖", result.stdout.decode("utf-8"))
+
+    def test_json_under_cp1252(self):
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "difftool", str(self.a), str(self.b), "--json"],
+            env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr.decode("utf-8", "replace"))
+        self.assertFalse(json.loads(result.stdout.decode("utf-8"))["same"])
 
 
 if __name__ == "__main__":

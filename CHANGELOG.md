@@ -3,6 +3,15 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式,
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-11-30
+
+### 修复
+- CI 改为真实 wheel 构建与仓库外离线安装,覆盖 Ubuntu 24.04、Windows、macOS Intel
+- 内嵌 cjktable 并移除 Git 运行时依赖,确保干净环境可独立安装
+- CLI 标准流统一 UTF-8,修复 cp1252 终端中文帮助/JSON 输出崩溃
+- 冒烟改用跨平台 Python 脚本,正确处理“有差异退出码 1”
+- 新增 2 个编码回归测试,共 23 个单元测试
+
 ## [1.0.0] - 2026-11-21
 
 ### 新增

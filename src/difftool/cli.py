@@ -99,7 +99,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _configure_standard_streams() -> None:
+    for stream, errors in ((sys.stdin, "strict"), (sys.stdout, "replace"),
+                           (sys.stderr, "replace")):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors=errors)
+
+
 def main(argv=None) -> int:
+    _configure_standard_streams()
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.context < 0 or args.width < 8:

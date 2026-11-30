@@ -1,12 +1,12 @@
 # difftool
 
 > 零依赖的文本差异工具:unified / 并排 / 词级三种模式,相似度与统计一行看全。
-> 标准库 `difflib` 封装,左列 CJK 对齐来自同系列微库 cjktable。
+> 标准库 `difflib` 封装,左列 CJK 对齐来自内嵌的同系列微库 cjktable。
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Dependencies](https://img.shields.io/badge/dependencies-cjktable%20%28self--built%29-blue)
-![Tests](https://img.shields.io/badge/tests-21%20passing-success)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+![Tests](https://img.shields.io/badge/tests-23%20passing-success)
 
 ## ✨ 特性
 
@@ -16,16 +16,17 @@
 - 🚫 **二进制检测**:含 NUL 字节即拒绝文本对比并说明
 - 📤 **`--json`**:opcodes + 统计 + 相似度,结构化输出
 - 🚦 **退出码约定**:`0` 相同 · `1` 有差异 · `2` 用法/IO 错误(脚本可直接判断)
-- 🧪 **21 个单元测试**(已知输入→输出锚定);三系统 × 三 Python 版本 CI
+- 🧪 **23 个单元测试**(已知输入→输出锚定);三系统 × 三 Python 版本真实 wheel CI
 
 ## 📦 安装
 
 ```bash
 git clone https://github.com/JAKE1266/difftool.git
 cd difftool
-python -m difftool --help      # 克隆即用
+pip install .
+difftool --help                  # 安装后直接使用
 
-pip install .                  # 或安装为命令(获得 difftool 命令)
+PYTHONPATH=src python -m difftool --help   # 或不安装,从源码运行
 ```
 
 ## 🚀 快速上手
@@ -73,20 +74,23 @@ apple banana [-cherry] [+grape] date [+elderberry]
 
 ```
 difftool/
-├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13
-├── src/difftool/
-│   ├── core/
-│   │   ├── differ.py          # unified / 结构化 / 词级 / 相似度 / 统计
-│   │   └── render.py          # 并排渲染(排版来自 cjktable)
-│   └── cli.py                 # 命令行入口
-├── tests/                     # 21 个单元测试
+├── .github/workflows/ci.yml   # CI:真实 wheel × 三系统 × Python 3.9-3.13
+├── src/
+│   ├── cjktable/              # 内嵌 CJK 排版微库(随包分发)
+│   └── difftool/
+│       ├── core/
+│       │   ├── differ.py          # unified / 结构化 / 词级 / 相似度 / 统计
+│       │   └── render.py          # 并排渲染(排版来自 cjktable)
+│       └── cli.py                 # 命令行入口
+├── tests/                     # 23 个单元测试 + 已安装冒烟
+├── MANIFEST.in
 └── pyproject.toml
 ```
 
 ## 🧪 开发与测试
 
 ```bash
-PYTHONPATH="src;../cjktable/src" python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
 ## 🗺 路线图

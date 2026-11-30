@@ -4,14 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "difftool"
-version = "1.0.0"
-description = "difftool —— 零依赖的文本差异命令行工具:unified / 并排 / 词级对比,相似度与统计(标准库 difflib,渲染复用 cjktable)"
+version = "1.0.1"
+description = "difftool —— 零依赖的文本差异命令行工具:unified / 并排 / 词级对比,相似度与统计(标准库 difflib,内嵌 cjktable)"
 readme = "README.md"
 requires-python = ">=3.9"
-dependencies = [
-    # 自研终端排版微库(CJK 对齐),与项目集共同维护
-    "cjktable @ git+https://github.com/JAKE1266/cjktable.git",
-]
 license = { text = "MIT" }
 authors = [{ name = "JAKE1266" }]
 keywords = ["diff", "text", "compare", "cli", "difflib"]
