@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cjktable import pad, truncate
+from difftool._vendor.cjktable import pad, truncate
 
 _COLUMN_WIDTH = 38
 

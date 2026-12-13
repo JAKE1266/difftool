@@ -10,7 +10,7 @@
 from difftool.core.differ import (similarity, stats, structured_diff,
                                   unified_diff, word_diff)
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = ["similarity", "stats", "structured_diff", "unified_diff",
            "word_diff", "__version__"]

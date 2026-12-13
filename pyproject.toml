@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "difftool"
-version = "1.0.1"
+version = "1.0.2"
 description = "difftool —— 零依赖的文本差异命令行工具:unified / 并排 / 词级对比,相似度与统计(标准库 difflib,内嵌 cjktable)"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -37,3 +37,6 @@ difftool = "difftool.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"difftool._vendor.cjktable" = ["LICENSE"]

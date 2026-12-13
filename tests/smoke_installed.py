@@ -6,12 +6,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-import cjktable
+from difftool._vendor import cjktable
 import difftool
 
 
 dist = metadata.distribution("difftool")
-assert dist.version == "1.0.1" == difftool.__version__
+assert dist.version == "1.0.2" == difftool.__version__
 assert dist.metadata["Requires-Python"] == ">=3.9"
 assert dist.metadata.get_all("Requires-Dist") is None
 files = {str(item).replace("\\", "/") for item in dist.files or []}
@@ -21,7 +21,9 @@ top_levels = {
     and not name.split("/", 1)[0].endswith(".dist-info")
     and not name.startswith("../")
 }
-assert top_levels == {"difftool", "cjktable"}, top_levels
+assert top_levels == {"difftool"}, top_levels
+assert "difftool/_vendor/cjktable/core.py" in files
+assert "difftool/_vendor/cjktable/LICENSE" in files
 for module in (difftool, cjktable):
     assert "site-packages" in Path(module.__file__).resolve().parts, module.__file__
 entry_name = next(name for name in files if name.endswith("entry_points.txt"))
@@ -48,8 +50,8 @@ def run(*args, expected=0):
     return result
 
 
-assert run(sys.executable, "-m", "difftool", "--version").stdout.strip() == "difftool 1.0.1"
-assert run(str(executable), "--version").stdout.strip() == "difftool 1.0.1"
+assert run(sys.executable, "-m", "difftool", "--version").stdout.strip() == "difftool 1.0.2"
+assert run(str(executable), "--version").stdout.strip() == "difftool 1.0.2"
 assert "零依赖" in run(sys.executable, "-m", "difftool", "--help").stdout
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -77,4 +79,4 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     assert "错误" in invalid.stderr
 
-print("difftool 1.0.1 installed smoke OK")
+print("difftool 1.0.2 installed smoke OK")

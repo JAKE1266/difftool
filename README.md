@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-23%20passing-success)
+![Tests](https://img.shields.io/badge/tests-24%20passing-success)
 
 ## ✨ 特性
 
@@ -16,7 +16,7 @@
 - 🚫 **二进制检测**:含 NUL 字节即拒绝文本对比并说明
 - 📤 **`--json`**:opcodes + 统计 + 相似度,结构化输出
 - 🚦 **退出码约定**:`0` 相同 · `1` 有差异 · `2` 用法/IO 错误(脚本可直接判断)
-- 🧪 **23 个单元测试**(已知输入→输出锚定);三系统 × 三 Python 版本真实 wheel CI
+- 🧪 **24 个单元测试**(已知输入→输出锚定);三系统 × 三 Python 版本真实 wheel CI
 
 ## 📦 安装
 
@@ -76,13 +76,13 @@ apple banana [-cherry] [+grape] date [+elderberry]
 difftool/
 ├── .github/workflows/ci.yml   # CI:真实 wheel × 三系统 × Python 3.9-3.13
 ├── src/
-│   ├── cjktable/              # 内嵌 CJK 排版微库(随包分发)
 │   └── difftool/
+│       ├── _vendor/cjktable/      # 私有内嵌的 CJK 排版微库(不安装为顶层包)
 │       ├── core/
 │       │   ├── differ.py          # unified / 结构化 / 词级 / 相似度 / 统计
-│       │   └── render.py          # 并排渲染(排版来自 cjktable)
+│       │   └── render.py          # 并排渲染(排版来自私有内嵌的 cjktable)
 │       └── cli.py                 # 命令行入口
-├── tests/                     # 23 个单元测试 + 已安装冒烟
+├── tests/                     # 24 个单元测试 + 已安装冒烟
 ├── MANIFEST.in
 └── pyproject.toml
 ```

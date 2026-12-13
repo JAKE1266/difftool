@@ -2,6 +2,16 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式,
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+## [1.0.2] - 2026-12-13
+
+### 修复
+- 内嵌的 cjktable 移入 `difftool._vendor`,安装时不再往环境里装顶层 `cjktable` 包。
+  此前与真正的 cjktable(0.2.0)或其他同样内嵌它的系列工具一起安装时会互相覆盖:
+  cjktable 被静默降级为 0.1.0、`wrap` 不可用
+- 内嵌的 cjktable 副本随包附带 MIT 许可证
+
+### 变更
+- 新增源码布局回归测试,共 24 个单元测试
 
 ## [1.0.1] - 2026-11-30
 

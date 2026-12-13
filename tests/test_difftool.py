@@ -13,7 +13,7 @@ from pathlib import Path
 from difftool import similarity, stats, structured_diff, unified_diff, word_diff
 from difftool.cli import main
 from difftool.core.render import render_side_by_side, render_stats
-from cjktable import width as display_width
+from difftool._vendor.cjktable import width as display_width
 
 A_TEXT = "apple\nbanana\ncherry\ndate"
 B_TEXT = "apple\nbanana\ngrape\ndate\nelderberry"
@@ -200,6 +200,17 @@ class CliTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1, result.stderr.decode("utf-8", "replace"))
         self.assertFalse(json.loads(result.stdout.decode("utf-8"))["same"])
+
+
+class VendoredLayoutTest(unittest.TestCase):
+    def test_cjktable_lives_inside_the_package(self):
+        """cjktable 只以私有副本内嵌在包内,不再以顶层包名随 wheel 安装(修复与 cjktable 库互相覆盖)。"""
+        src = Path(__file__).resolve().parents[1] / "src"
+        self.assertFalse((src / "cjktable").exists(), "cjktable 不应再占用顶层包名")
+        self.assertTrue(
+            (src / "difftool" / "_vendor" / "cjktable" / "core.py").is_file(),
+            "cjktable 应内嵌在 difftool/_vendor 下",
+        )
 
 
 if __name__ == "__main__":
